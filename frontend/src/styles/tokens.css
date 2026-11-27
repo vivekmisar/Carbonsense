@@ -1,0 +1,55 @@
+:root {
+  /* Core palette */
+  --bg: #F5F7F5;
+  --surface: #FFFFFF;
+  --surface-subtle: #F1F4F1;
+  --surface-hover: #F5F8F5;
+  --ink: #16181A;
+  --ink-muted: #6B6F73;
+  --ink-subtle: #8A8F94;
+  --border: #E1E8E2;
+  --border-subtle: #EDF1ED;
+  --border-strong: #C8C5BC;
+
+  /* Accent: deep industrial forest green */
+  --accent: #1F6F4A;
+  --accent-hover: #17573A;
+  --accent-light: #EBF3EE;
+  --accent-text: #FFFFFF;
+
+  /* Compliance status colors (muted) */
+  --status-positive: #B4532A; /* Terracotta - above benchmark (higher emissions) */
+  --status-positive-bg: #F9ECE6;
+  --status-positive-border: #E8C4B4;
+
+  --status-neutral: #6B6F73;  /* Within +/- 5% */
+  --status-neutral-bg: #EFEFEF;
+  --status-neutral-border: #D6D8DA;
+
+  --status-negative: #1F6F4A; /* Below benchmark (cleaner) */
+  --status-negative-bg: #EBF3EE;
+  --status-negative-border: #BAD8C8;
+
+  /* Anomaly severity */
+  --severity-low: #6B6F73;
+  --severity-low-bg: #EFEFEF;
+  --severity-medium: #C08A1E;
+  --severity-medium-bg: #FAF3E6;
+  --severity-medium-border: #EED7AA;
+  --severity-high: #B4532A;
+  --severity-high-bg: #F9ECE6;
+  --severity-high-border: #E8C4B4;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii */
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Layout dimensions */
+  --sidebar-width: 252px;
+  --topbar-height: 62px;
+}

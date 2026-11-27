@@ -1,0 +1,183 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+@import './tokens.css';
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Number typography: always tabular numbers for perfect column alignment */
+.tabular-nums,
+[data-tabular-nums="true"],
+code,
+pre,
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' on;
+}
+
+/* Scrollbars: restrained, thin, paper-toned */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+/* Links */
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* Focus styles: clean 2px outline */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Form controls */
+input, select, textarea {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+input::placeholder, textarea::placeholder {
+  color: var(--ink-subtle);
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--ink);
+}
+tr:hover td {
+  background-color: var(--surface-hover);
+}
+
+/* Section label */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+
+/* Airier application rhythm, polished surfaces, and reduced-motion support. */
+button, input, select, textarea, a, .card {
+  transition-duration: 180ms;
+}
+button:not(:disabled) { cursor: pointer; }
+.card {
+  box-shadow: 0 1px 2px rgba(22, 36, 27, 0.035);
+  transition: box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+.card:hover {
+  box-shadow: 0 8px 22px rgba(22, 36, 27, 0.055);
+}
+.app-main {
+  width: min(100%, 1600px);
+  margin: 0 auto;
+  padding: 30px 34px;
+}
+.app-sidebar { width: var(--sidebar-width) !important; }
+.app-topbar { min-height: var(--topbar-height); }
+.app-topbar-actions { flex-shrink: 0; }
+
+@media (max-width: 480px) {
+  .app-topbar { padding: 0 10px !important; }
+  .app-topbar-actions { gap: 7px !important; }
+  .app-topbar-actions > div:first-child { padding: 4px 7px !important; }
+  .app-topbar-actions > div:first-child > div:last-child span:first-child { max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+@media (max-width: 900px) {
+  .app-main { padding: 24px 20px; }
+}
+@media (max-width: 680px) {
+  html, body { font-size: 13px; }
+  .app-main { padding: 18px 14px; }
+  .app-sidebar { width: 66px !important; }
+  .app-sidebar .brand-meta,
+  .app-sidebar .brand-title,
+  .app-sidebar .nav-label,
+  .app-sidebar .sidebar-footer-text,
+  .app-sidebar .sidebar-project-link-text { display: none !important; }
+  .app-sidebar .sidebar-brand { justify-content: center !important; padding-left: 8px !important; padding-right: 8px !important; }
+  .app-sidebar nav a { justify-content: center; padding-left: 8px !important; padding-right: 8px !important; }
+  .app-sidebar nav a span:first-child { margin: 0; }
+  .app-sidebar .sidebar-footer { text-align: center; padding-left: 6px !important; padding-right: 6px !important; }
+  .app-topbar { padding: 0 14px !important; }
+  .app-filterbar { padding: 10px 14px !important; }
+  table { min-width: 680px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
