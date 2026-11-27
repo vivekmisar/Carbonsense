@@ -1,0 +1,17 @@
+{
+  "name": "carbonsense",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Carbon accounting & compliance classification for industrial facilities",
+  "scripts": {
+    "gateway": "node services/gateway/index.js",
+    "auth": "node services/auth-service/index.js",
+    "data": "node services/data-service/index.js",
+    "frontend": "npm --prefix frontend run dev",
+    "test:smoke": "node scripts/smoke_test.js",
+    "dev": "concurrently --names gateway,auth,data,frontend -c blue,green,yellow,magenta \"npm run gateway\" \"npm run auth\" \"npm run data\" \"npm run frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
