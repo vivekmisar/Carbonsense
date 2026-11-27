@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+services/*/node_modules/
+
+# Python virtual environments & bytecode
+venv/
+.venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables (keep .env.example templates)
+.env
+.env.local
+.env.*.local
+services/*/.env
+frontend/.env
+
+# Local databases & logs
+*.sqlite3
+*.db
+*.log
+npm-debug.log*
+
+# Build outputs & caches
+dist/
+build/
+.vite/
+frontend/dist/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
